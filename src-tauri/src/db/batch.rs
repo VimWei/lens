@@ -1,4 +1,4 @@
-//! `batch` / `batch_item` 表（SPEC 12.3，断点续传）。
+//! `batch` / `batch_item` 表（断点续传）。
 
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;

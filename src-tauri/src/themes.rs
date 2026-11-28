@@ -1,4 +1,4 @@
-//! 自定义主题（SPEC 9.5、画板 09）：存在 settings.json 的 `customThemes`；
+//! 自定义主题：存在 settings.json 的 `customThemes`；
 //! 导入导出为 `.lens-theme`（JSON）。这里只校验格式（颜色必须是 #RRGGBB），对比度检查在前端编辑器里。
 
 use std::collections::BTreeMap;

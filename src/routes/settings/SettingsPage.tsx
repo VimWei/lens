@@ -1,4 +1,4 @@
-// 设置页（SPEC 14、画板 06）：左侧分类、右侧分节，改动立即生效，300ms 防抖写回 settings.json。
+// 设置页：左侧分类、右侧分节，改动立即生效，300ms 防抖写回 settings.json。
 // 完整的主题库（15 套内置 + 自定义）在单独的页面（routes/themes）。
 
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
@@ -47,7 +47,7 @@ const PRESETS: Array<{ id: LayoutPreset; name: string; hint: string; regions: Pa
   { id: "three-column", name: "三栏", hint: "导航 + 结果 + 上下文", regions: { showNav: true, showContext: true, showStatusBar: true } },
 ];
 
-/** 固定的应用内快捷键（SPEC 9.4），只读说明；可改的见 src/keys.ts 与 AppKeys */
+/** 固定的应用内快捷键，只读说明；可改的见 src/keys.ts 与 AppKeys */
 const SHORTCUTS: Array<[string, string]> = [
   ["↑ ↓", "候选 / 义项移动"],
   ["Tab / Shift+Tab", "下一本 / 上一本词典"],

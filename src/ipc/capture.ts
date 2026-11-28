@@ -1,4 +1,4 @@
-// 取词与弹窗（SPEC 5.2、8）。
+// 取词与弹窗。
 
 import { invoke } from "@tauri-apps/api/core";
 import type { UnlistenFn } from "@tauri-apps/api/event";

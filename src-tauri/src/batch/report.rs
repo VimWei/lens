@@ -1,4 +1,4 @@
-//! 批量导出完成后的总目录 `index.html` 与失败清单 `failed.csv`（SPEC 12.3）。
+//! 批量导出完成后的总目录 `index.html` 与失败清单 `failed.csv`。
 
 use std::path::Path;
 

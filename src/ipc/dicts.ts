@@ -1,4 +1,4 @@
-// 词典库命令与导入进度事件（SPEC 5.1、5.2）。
+// 词典库命令与导入进度事件。
 
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";

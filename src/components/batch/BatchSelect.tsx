@@ -1,4 +1,4 @@
-// 批量导出 · 选词（画板 10）：从历史 / 粘贴词表 / 生词本选词，设置输出，预检后开始。
+// 批量导出 · 选词：从历史 / 粘贴词表 / 生词本选词，设置输出，预检后开始。
 
 import { documentDir, join } from "@tauri-apps/api/path";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";

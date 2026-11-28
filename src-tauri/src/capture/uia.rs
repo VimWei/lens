@@ -1,4 +1,4 @@
-//! UI Automation 取词（SPEC 8.2）：焦点元素的 TextPattern → 选区 → 所在段落 → 选区在段落中的偏移。
+//! UI Automation 取词：焦点元素的 TextPattern → 选区 → 所在段落 → 选区在段落中的偏移。
 //! 只在取词工作线程上使用（该线程已初始化 COM MTA）。
 
 use windows::Win32::System::Com::{CoCreateInstance, CLSCTX_INPROC_SERVER, SAFEARRAY};

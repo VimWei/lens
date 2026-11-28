@@ -1,6 +1,6 @@
-//! `%APPDATA%/Lens/settings.json`（SPEC 第 14 节）。
+//! `%APPDATA%/Lens/settings.json`。
 //!
-//! 目前只建模 `appearance`、`layout`、`immersive`、`capture`、`online`、`copy`、`export`、`batch`；其余分组在各自里程碑接入前原样保留在 `rest` 里，
+//! 目前只建模 `appearance`、`layout`、`immersive`、`capture`、`online`、`copy`、`export`、`batch`；其余分组在接入前原样保留在 `rest` 里，
 //! 这样用户手改的内容不会在保存时丢失。
 
 use std::fs;
@@ -50,7 +50,7 @@ impl Default for Appearance {
     }
 }
 
-/// 布局（SPEC 9.2）。preset 决定默认显示哪些区域，各区域开关可单独改。
+/// 布局。preset 决定默认显示哪些区域，各区域开关可单独改。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Layout {
@@ -190,7 +190,7 @@ impl Default for General {
     }
 }
 
-/// 取词（SPEC 8.1、14）。
+/// 取词。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Capture {
@@ -235,7 +235,7 @@ impl Default for Capture {
     }
 }
 
-/// 在线词典（SPEC 13、14）。
+/// 在线词典。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Online {
@@ -255,7 +255,7 @@ impl Default for Online {
 }
 
 /// AI 双语例句（DeepSeek）。Key 不在这里，在凭据管理器里。
-/// 旧版设置文件里的 provider、model（Claude 用的）读取时直接忽略。
+/// 旧版设置文件里的 provider、model 读取时直接忽略。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Ai {
@@ -295,7 +295,7 @@ impl Default for Vocab {
     }
 }
 
-/// 批量导出（SPEC 12、14）。
+/// 批量导出。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Batch {
@@ -318,7 +318,7 @@ impl Default for Batch {
     }
 }
 
-/// 复制（SPEC 10、14）。
+/// 复制。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Copy {
@@ -342,7 +342,7 @@ impl Default for Copy {
     }
 }
 
-/// 单词导出（SPEC 11、14）。
+/// 单词导出。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Export {
@@ -362,7 +362,7 @@ impl Default for Export {
     }
 }
 
-/// 沉浸模式（SPEC 9.2、14）。
+/// 沉浸模式。
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Immersive {
@@ -564,9 +564,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn old_claude_ai_settings_still_load() {
-        // 旧版存过 Claude 的 provider、model：读得进来，其余设置不丢
-        let a: Ai = serde_json::from_str(r#"{"provider":"claude","model":"claude-opus-4-8","deepseekModel":"deepseek-v4-pro","count":3,"auto":true}"#).unwrap();
+    fn old_provider_ai_settings_still_load() {
+        // 旧版存过 provider、model：读得进来，其余设置不丢
+        let a: Ai = serde_json::from_str(r#"{"provider":"other","model":"other-model","deepseekModel":"deepseek-v4-pro","count":3,"auto":true}"#).unwrap();
         assert_eq!(a, Ai { deepseek_model: "deepseek-v4-pro".into(), count: 3, auto: true, ..Ai::default() });
     }
     use serde_json::json;

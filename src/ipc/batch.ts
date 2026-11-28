@@ -1,4 +1,4 @@
-// 批量导出命令与事件（SPEC 5.1、5.2、12）。
+// 批量导出命令与事件。
 
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";

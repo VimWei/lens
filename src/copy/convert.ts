@@ -1,4 +1,4 @@
-// 复制格式转换（SPEC 10）。输入为 prepare.ts 清洗、改写过的词条 HTML。
+// 复制格式转换。输入为 prepare.ts 清洗、改写过的词条 HTML。
 //
 // 词典 HTML 千差万别，「义项 / 例句 / 音标」只能按常见 class 名识别，尽力而为：
 // - 义项（sense/def/meaning…）→ Markdown 有序列表（统一写 `1.`，渲染器自动编号），去掉自带的数字
@@ -214,7 +214,7 @@ export interface ContextMeta {
   date: Date;
 }
 
-/** 语境句（SPEC 10）：`> …made tracking **ubiquitous** in…` + `> — [标题](url) · Edge · 2026-10-07` */
+/** 语境句：`> …made tracking **ubiquitous** in…` + `> — [标题](url) · Edge · 2026-10-07` */
 export function contextMarkdown(c: ContextMeta): string {
   const s = c.sentence;
   const quote = `${mdEscape(s.slice(0, c.hlStart))}**${mdEscape(s.slice(c.hlStart, c.hlEnd))}**${mdEscape(s.slice(c.hlEnd))}`;

@@ -76,7 +76,7 @@ pub fn process_tree_mb() -> u64 {
     0
 }
 
-/// 导出期间阻止系统睡眠（SPEC 12.3）。`SetThreadExecutionState` 按线程生效，
+/// 导出期间阻止系统睡眠。`SetThreadExecutionState` 按线程生效，
 /// 所以开一个专用线程持有该状态，守卫 drop 时线程恢复设置并退出。
 pub struct KeepAwake {
     stop: Option<std::sync::mpsc::Sender<()>>,

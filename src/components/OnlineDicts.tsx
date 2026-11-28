@@ -1,4 +1,4 @@
-// 词典库里的在线词典（SPEC 13、画板 03）：添加面板、每部词典的查询时机 / Key / 网页模板。
+// 词典库里的在线词典：添加面板、每部词典的查询时机 / Key / 网页模板。
 
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useEffect, useState } from "react";

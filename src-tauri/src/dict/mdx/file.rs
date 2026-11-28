@@ -1,4 +1,4 @@
-//! mdx / mdd 文件结构（SPEC 7.3）：
+//! mdx / mdd 文件结构：
 //! `header_len(u32 BE)` + 头部（UTF-16LE）+ adler32(LE)
 //! → 关键字区头 → key block info → key blocks → 记录区头 → record block info → record blocks。
 //! 2.0 版整数为 8 字节，1.x 为 4 字节。

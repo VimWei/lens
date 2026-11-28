@@ -1,4 +1,4 @@
-//! FST 索引（SPEC 7.2）：归一化词头 → 记录位置（u64）。
+//! FST 索引：归一化词头 → 记录位置（u64）。
 //!
 //! - `<id>.fst`：`fst::Map`，启动时 mmap 加载，不把整部词典读进内存。
 //! - `<id>.dup`：冲突表。同一个归一化键对应多条记录时，FST 里存 `DUP_FLAG | 冲突表下标`。
@@ -21,7 +21,7 @@ use crate::error::{Error, Result};
 /// 最高位置 1 表示值是冲突表下标；记录位置本身不得占用最高位。
 const DUP_FLAG: u64 = 1 << 63;
 const DUP_MAGIC: &[u8; 8] = b"LENSDUP2";
-/// 模糊查询只对长度 ≥ 4 的输入启用（SPEC 7.2）。
+/// 模糊查询只对长度 ≥ 4 的输入启用。
 pub const MIN_FUZZY_CHARS: usize = 4;
 /// 模糊查询先收集这么多候选再按编辑距离排序，避免短词 + 距离 2 时扫出海量结果。
 const FUZZY_SCAN_CAP: usize = 500;

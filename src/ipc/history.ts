@@ -1,4 +1,4 @@
-// 查词历史（SPEC 5.1、M4）。
+// 查词历史。
 
 import { invoke } from "@tauri-apps/api/core";
 

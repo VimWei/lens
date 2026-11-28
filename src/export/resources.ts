@@ -1,4 +1,4 @@
-// HTML 导出的资源内联（SPEC 11）：词典 CSS（含其中 url() 引用的字体、图片）与图片都转成 data URI，
+// HTML 导出的资源内联：词典 CSS（含其中 url() 引用的字体、图片）与图片都转成 data URI，
 // 得到可以单独打开、离开 Lens 也完整的单文件。只处理 lens:// 资源；超过 MAX_BYTES 的跳过。
 
 import { isLensUrl } from "../dict-render/lensUrl";

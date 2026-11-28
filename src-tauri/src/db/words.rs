@@ -1,4 +1,4 @@
-//! 生词本（SPEC 6 `word` / `word_context` / `tag` / `word_tag`、M4）。
+//! 生词本（`word` / `word_context` / `tag` / `word_tag`）。
 //! 熟悉度 0..5：0 = 新词，1–4 = 学习中，5 = 已掌握。复习后由 FSRS 状态推出（db::review），也可手动改。
 
 use rusqlite::{params, Connection, OptionalExtension};

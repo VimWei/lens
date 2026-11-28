@@ -938,7 +938,7 @@ export const en: Record<string, string> = {
   "这个键不能用作全局快捷键": "This key can't be used as a global hotkey",
   "需要搭配 Ctrl、Alt 或 Win": "Combine it with Ctrl, Alt or Win",
   "{combo} 被系统或输入法占用": "{combo} is reserved by Windows or the input method",
-  // ── 主题库（M8） ──
+  // ── 主题库 ──
   "正在使用主题库中的「{name}」": "Using “{name}” from the theme library",
   "主题库还有宣纸、护眼棕、霜蓝、墨水屏、午夜蓝、苔原、暮紫、高对比等主题，也可以自己调色、导入导出。": "The theme library has more: Rice Paper, Sepia, Frost, E-ink, Midnight, Moss, Dusk, High Contrast — and you can tune your own colors, import and export.",
   "打开主题库 · {n} 套": "Open theme library · {n}",
@@ -1011,7 +1011,7 @@ export const en: Record<string, string> = {
   "强调色 / 卡片": "Accent / card",
   "按钮文字 / 强调色": "Button text / accent",
   "警示色 / 卡片": "Warning / card",
-  // ── 复习（M8） ──
+  // ── 复习 ──
   "{n} 分钟": "{n} min",
   "{n} 小时": "{n} h",
   "{n} 天": "{n} d",
@@ -1040,7 +1040,7 @@ export const en: Record<string, string> = {
   "模糊": "Hard",
   "记得": "Good",
   "简单": "Easy",
-  // ── 义项图谱（M8） ──
+  // ── 义项图谱 ──
   "跳到「{name}」": "Jump to “{name}”",
   "义项图谱": "Sense map",
   "实验": "Experimental",

@@ -1,4 +1,4 @@
-// 复制入口（SPEC 10）：单部词典 / 合并所有展开的词典，三种格式；写剪贴板走 Rust（CF_HTML + 纯文本）。
+// 复制入口：单部词典 / 合并所有展开的词典，三种格式；写剪贴板走 Rust（CF_HTML + 纯文本）。
 
 import { invoke } from "@tauri-apps/api/core";
 import type { Copy } from "../ipc/settings";

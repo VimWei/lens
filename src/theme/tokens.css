@@ -1,7 +1,7 @@
 /*
- * 主题变量（SPEC 9.5）。前端所有颜色只能引用这里的变量。
+ * 主题变量。前端所有颜色只能引用这里的变量。
  * <html data-theme="paper|light|xuan|sepia|frost|mist|etching|bauhaus|glass|eink|dark|midnight|moss|dusk|contrast" data-accent="blue|teal|amber|violet|rose">
- * 15 套内置主题（SPEC 9.5）；强调色只对纸本 / 冷白 / 石墨生效，其余主题自带强调色。
+ * 15 套内置主题；强调色只对纸本 / 冷白 / 石墨生效，其余主题自带强调色。
  * 铜版、构成、柔光三套还改版式（卡片、标题、搜索框的形状），规则在 layouts.css，颜色仍只在这里。
  * 自定义主题不在这里：由 applyTheme 把变量直接写到 <html> 的内联样式上。
  */

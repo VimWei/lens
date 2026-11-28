@@ -1,4 +1,4 @@
-//! 取词（SPEC 8）：全局热键 / Ctrl+C+C → UIA 取选区与语境句（超时回退剪贴板）→ 常驻弹窗。
+//! 取词：全局热键 / Ctrl+C+C → UIA 取选区与语境句（超时回退剪贴板）→ 常驻弹窗。
 //!
 //! 线程：
 //! - `lens-capture`：常驻工作线程，初始化 COM 并持有 UIA 实例，串行处理取词请求
@@ -29,7 +29,7 @@ use sentence::ContextSentence;
 pub const POPUP: &str = "popup";
 pub const EVENT_TRIGGERED: &str = "capture:triggered";
 pub const EVENT_URL: &str = "capture:url";
-/// 弹窗逻辑尺寸（画板 02）
+/// 弹窗逻辑尺寸
 /// 弹窗默认大小：窄一点、修长一点，释义能铺满
 pub const POPUP_W: f64 = 420.0;
 pub const POPUP_H: f64 = 640.0;
@@ -38,7 +38,7 @@ const OLD_DEFAULT: (u32, u32) = (480, 560);
 /// 弹窗最小尺寸（逻辑像素）
 pub const POPUP_MIN_W: f64 = 320.0;
 pub const POPUP_MIN_H: f64 = 260.0;
-/// 选中的文本超过这么长就截断（再长按句子模式处理，见 SPEC 7.6）
+/// 选中的文本超过这么长就截断（再长按句子模式处理）
 const MAX_QUERY_CHARS: usize = 200;
 const BROWSERS: &[&str] = &["msedge.exe", "chrome.exe", "firefox.exe", "brave.exe", "opera.exe", "vivaldi.exe"];
 
@@ -257,7 +257,7 @@ fn worker(app: AppHandle, rx: mpsc::Receiver<Job>) {
     }
 }
 
-/// 把捕获到的语境句存进 context 表（SPEC 6：每次划词捕获一条）。失败只记日志。
+/// 把捕获到的语境句存进 context 表（每次划词捕获一条）。失败只记日志。
 #[cfg(windows)]
 fn save_context(app: &AppHandle, text: &str, ctx: &ContextSentence, method: &str, fg: &win::Foreground) -> Option<i64> {
     store_context(app, text, ctx, method, fg.app.as_deref(), fg.title.as_deref())
@@ -357,7 +357,7 @@ pub fn on_trigger(app: &AppHandle, trigger: Trigger) {
     }
 }
 
-/// 弹窗位置（SPEC 8.4）：优先放在锚点下方，放不下放上方；左右夹在工作区内。全部为物理像素。
+/// 弹窗位置：优先放在锚点下方，放不下放上方；左右夹在工作区内。全部为物理像素。
 pub fn place(anchor: Anchor, size: (f64, f64), work: (f64, f64, f64, f64)) -> (f64, f64) {
     const GAP: f64 = 8.0;
     let (wx, wy, ww, wh) = work;

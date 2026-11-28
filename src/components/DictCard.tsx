@@ -1,4 +1,4 @@
-// 词典卡片（SPEC 9.3、画板 05）：始终展开，不折叠（再长也完整显示）。
+// 词典卡片：始终展开，不折叠（再长也完整显示）。
 // 标题可获得焦点，Tab / Shift+Tab、J / K 在卡片之间跳转。
 
 import type { CopyFormat } from "../copy/convert";

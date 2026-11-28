@@ -1,4 +1,4 @@
-// 隐藏的导出窗口（SPEC 9.1 export-render）：渲染导出文档 → 等资源就绪 → 修正对比度 →
+// 隐藏的导出窗口（export-render）：渲染导出文档 → 等资源就绪 → 修正对比度 →
 // 打印 PDF 或序列化为单文件 HTML → 回报结果。窗口不可见，所以不依赖 requestAnimationFrame。
 //
 // 两种任务：

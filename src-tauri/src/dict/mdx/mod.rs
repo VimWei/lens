@@ -1,4 +1,4 @@
-//! mdx / mdd 词典（SPEC 7.3）。
+//! mdx / mdd 词典。
 //!
 //! 导入时读出全部词头，按记录区偏移算出每条记录的起止，写词条表 `<id>.ent` 和 FST（值 = 词条序号）。
 //! 同名的 `x.mdd`、`x.1.mdd`、`x.2.mdd`… 各自建 `<id>.mdd<N>.{fst,dup,ent}`，键为资源路径。
@@ -20,7 +20,7 @@ use crate::error::{Error, Result};
 use entries::{ent_path, EntryTable};
 use file::MdxFile;
 
-/// `@@@LINK=` 最多跟随几层（SPEC 7.3）
+/// `@@@LINK=` 最多跟随几层
 const MAX_LINK_DEPTH: usize = 5;
 
 /// 同名 mdd：`x.mdd`、`x.1.mdd`、`x.2.mdd`…，遇到第一个缺号即停。

@@ -1,4 +1,4 @@
-// 在线词典命令（SPEC 13）。
+// 在线词典命令。
 
 import { invoke } from "@tauri-apps/api/core";
 import type { LookupResultEvent, OnlineOptions, ProviderInfo } from "./types";

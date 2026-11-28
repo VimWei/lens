@@ -1,4 +1,4 @@
-//! 词典引擎（SPEC 7）：`DictSource` trait、`DictRegistry`。
+//! 词典引擎：`DictSource` trait、`DictRegistry`。
 
 pub mod import;
 pub mod index;

@@ -1,4 +1,4 @@
-//! 生词本复习（M8）：取今日队列、评分写回、统计。调度算法见 `crate::review`。
+//! 生词本复习：取今日队列、评分写回、统计。调度算法见 `crate::review`。
 
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;

@@ -1,4 +1,4 @@
-// 主题与强调色元数据（SPEC 9.5、画板 09）。内置主题的颜色只在 tokens.css 里定义；
+// 主题与强调色元数据。内置主题的颜色只在 tokens.css 里定义；
 // 自定义主题（主题库「复制并编辑」或导入）存在 settings.customThemes，由 applyTheme 写成内联变量。
 
 export const BUILTIN_THEMES = [

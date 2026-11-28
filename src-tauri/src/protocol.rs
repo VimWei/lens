@@ -1,4 +1,4 @@
-//! `lens://` 自定义协议（SPEC 9.3）：`lens://res/<dictId>/<词典内路径>` → 词典资源。
+//! `lens://` 自定义协议：`lens://res/<dictId>/<词典内路径>` → 词典资源。
 //! Windows 上 WebView2 实际访问的是 `http://lens.localhost/res/<dictId>/<路径>`。
 //! `lens://book/<文章 id>/<书内路径>` → 电子书里的图片。
 //! 带 LRU 缓存，总量上限 64MB。

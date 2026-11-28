@@ -1,4 +1,4 @@
-// settings 相关命令的类型化封装（SPEC 5.1、14）。
+// settings 相关命令的类型化封装。
 
 import { invoke } from "@tauri-apps/api/core";
 

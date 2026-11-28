@@ -1,4 +1,4 @@
-// 查词页 · 简洁单栏（画板 05）：搜索行 → 词典跳转条 → 词典卡片。
+// 查词页 · 简洁单栏：搜索行 → 词典跳转条 → 词典卡片。
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { WordFamily } from "../../components/WordFamily";
@@ -45,7 +45,7 @@ interface Props {
   /** 反查条的「全部」：到反查与全文页 */
   onOpenSearch: () => void;
   showJumpBar: boolean;
-  /** 双栏/三栏：结果上方显示大号词头（画板 01） */
+  /** 双栏/三栏：结果上方显示大号词头 */
   showHeadword: boolean;
 }
 
@@ -186,7 +186,7 @@ export const LookupPage = forwardRef<LookupPageHandle, Props>(function LookupPag
     return () => window.removeEventListener("keydown", onType);
   }, []);
 
-  // 聚焦搜索框、收藏、导出、复制当前 / 全部词典（SPEC 9.4；组合键可在设置里改，见 src/keys.ts）
+  // 聚焦搜索框、收藏、导出、复制当前 / 全部词典（组合键可在设置里改，见 src/keys.ts）
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (pressed(e, "focusSearch")) {
@@ -224,7 +224,7 @@ export const LookupPage = forwardRef<LookupPageHandle, Props>(function LookupPag
   const missingDicts = useDicts((s) => s.dicts.filter((d) => d.missing).length);
   canExportRef.current = anyHit;
 
-  // Tab / Shift+Tab 在卡片之间跳转（SPEC 9.4），不进入词条内部的链接
+  // Tab / Shift+Tab 在卡片之间跳转，不进入词条内部的链接
   const onToggleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     if (e.key !== "Tab") return;
     const toggles = cardToggles();

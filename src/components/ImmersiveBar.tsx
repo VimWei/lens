@@ -1,4 +1,4 @@
-// 沉浸模式（SPEC 9.2、画板 12）：隐藏标题栏等界面（由主窗口按设置处理）、可选全屏、F11 / Esc、J / K 翻词典，
+// 沉浸模式：隐藏标题栏等界面（由主窗口按设置处理）、可选全屏、F11 / Esc、J / K 翻词典，
 // 以及鼠标停在顶部 48px 内 300ms 浮现、离开 1.5 秒隐藏的工具栏。
 
 import { getCurrentWindow } from "@tauri-apps/api/window";

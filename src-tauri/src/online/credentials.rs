@@ -1,4 +1,4 @@
-//! 在线词典的 API Key 存在 Windows 凭据管理器里（SPEC 13），不写进 settings.json。
+//! 在线词典的 API Key 存在 Windows 凭据管理器里，不写进 settings.json。
 //! 目标名 `Lens/online/<词典 id>`；App ID + Key 两段式的存成 `id\nkey`。
 
 use crate::error::{Error, Result};

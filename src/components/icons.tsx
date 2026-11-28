@@ -1,4 +1,4 @@
-// 线条图标（stroke = currentColor），尺寸与设计稿一致。全部 aria-hidden，由外层按钮提供 aria-label。
+// 线条图标（stroke = currentColor）。全部 aria-hidden，由外层按钮提供 aria-label。
 
 import type { SVGProps } from "react";
 

@@ -1,4 +1,4 @@
-// 主窗口页面（SPEC 9.1 的 /lookup、/history…）。窗口内只有一个页面栈，不需要 URL 路由。
+// 主窗口页面（查词、历史…）。窗口内只有一个页面栈，不需要 URL 路由。
 
 import { create } from "zustand";
 

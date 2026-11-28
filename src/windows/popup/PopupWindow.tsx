@@ -1,4 +1,4 @@
-// 迷你弹窗（SPEC 8、画板 02）：常驻隐藏，取词后由 Rust 定位并显示。拖动边缘调大小，拖动搜索行空白处移动。
+// 迷你弹窗：常驻隐藏，取词后由 Rust 定位并显示。拖动边缘调大小，拖动搜索行空白处移动。
 // 键盘：Enter 在主窗口打开 · Tab/Shift+Tab 切换词典 · Alt+←/→ 语境句多带一句 · Ctrl+P 钉住 · Esc 关闭
 // （说明在设置 › 快捷键，小窗里不再显示提示栏）。
 // 失焦 300ms 后自动隐藏（钉住时除外）。
@@ -152,7 +152,7 @@ export function PopupWindow() {
       e.preventDefault();
       void save();
     } else if (pressed(e, "copyCurrent") && active) {
-      // 复制当前词典；Markdown 末尾附上语境句（SPEC 10）
+      // 复制当前词典；Markdown 末尾附上语境句
       e.preventDefault();
       const ext = ctx && captureMatches ? extend(ctx, extra.before, extra.after) : null;
       void copyCard(

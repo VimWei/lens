@@ -1,4 +1,4 @@
-// 义项图谱（M8 实验、画板 01）：把各词典的义项对齐成组，显示共识与差异。
+// 义项图谱（实验）：把各词典的义项对齐成组，显示共识与差异。
 // 抽取与对齐在 Rust（senses.rs）；这里只负责三种视图：综合 / 逐典 / 对比。
 
 import { useEffect, useMemo, useState } from "react";

@@ -1,4 +1,4 @@
-// HTML 复制（SPEC 10）：从已渲染的词条（Shadow DOM）读计算样式，只把白名单属性内联到克隆的元素上，
+// HTML 复制：从已渲染的词条（Shadow DOM）读计算样式，只把白名单属性内联到克隆的元素上，
 // 这样粘贴到 Word / OneNote 时保留粗斜体、颜色、字号、缩进，又不带词典 CSS 的其余部分。
 
 import { isExample } from "./convert";

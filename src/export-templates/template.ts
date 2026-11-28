@@ -1,4 +1,4 @@
-// 单词导出模板（SPEC 11、画板 08）：卡片式 / 文档式。PDF 与 HTML 共用同一份文档。
+// 单词导出模板：卡片式 / 文档式。PDF 与 HTML 共用同一份文档。
 // 每部词典的正文放在声明式 Shadow DOM 里（<template shadowrootmode>），词典 CSS 只作用于自己的卡片。
 
 import { escapeHtml, isExample, isPhonetic } from "../copy/convert";
@@ -171,7 +171,7 @@ export interface VolumeInput extends Omit<ExportInput, "word" | "cards" | "conte
 }
 
 /**
- * 批量导出合并模式的一卷（SPEC 12.3）：卷首标题 + 目录（页内链接）+ 每个词一节（另起一页）。
+ * 批量导出合并模式的一卷：卷首标题 + 目录（页内链接）+ 每个词一节（另起一页）。
  * PDF 书签由打印时按标题层级生成：卷标题、目录、每个词的词头。
  */
 export function buildVolumeBody(input: VolumeInput): string {
@@ -183,7 +183,7 @@ export function buildVolumeBody(input: VolumeInput): string {
   return `<main class="lens-export lens-volume" data-layout="${input.layout}" data-style="${styleAttr(input.style)}"><header class="vol-head"><h1>${escapeHtml(input.title)}</h1><p>${tr("{n} 个词", { n: input.words.length })}${meta} · ${tr("Lens 词镜")}</p></header><nav class="toc" aria-label="${tr("目录")}"><h2>${tr("目录")}</h2><ol>${toc}</ol></nav>${sections}<footer class="copyright">${tr(COPYRIGHT)}</footer></main>`;
 }
 
-/** 文件名：去掉 Windows 不允许的字符、保留名、首尾空格和点，限长（SPEC 12 的规则子集）。 */
+/** 文件名：去掉 Windows 不允许的字符、保留名、首尾空格和点，限长。 */
 export function safeFileName(base: string): string {
   let s = base
     .normalize("NFKD")

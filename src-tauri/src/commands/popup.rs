@@ -14,7 +14,7 @@ pub async fn hide_popup(app: AppHandle) -> Result<()> {
     Ok(())
 }
 
-/// 弹窗里按 Enter：在主窗口里查同一个词（SPEC 9.4）。
+/// 弹窗里按 Enter：在主窗口里查同一个词。
 #[tauri::command]
 pub async fn open_in_main(app: AppHandle, query: String) -> Result<()> {
     if let Some(w) = app.get_webview_window(POPUP) {
@@ -41,7 +41,7 @@ pub async fn capture_status(service: State<'_, CaptureService>) -> Result<Captur
     Ok(service.status.lock().map_err(|_| Error::LockPoisoned)?.clone())
 }
 
-/// 写剪贴板（SPEC 10）：纯文本必写；给出 html 时同时写 CF_HTML（Word 等粘贴保留格式）。
+/// 写剪贴板：纯文本必写；给出 html 时同时写 CF_HTML（Word 等粘贴保留格式）。
 #[tauri::command]
 pub async fn write_clipboard(text: String, html: Option<String>) -> Result<()> {
     tauri::async_runtime::spawn_blocking(move || crate::clipboard::write(&text, html.as_deref()))

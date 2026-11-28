@@ -1,4 +1,4 @@
-// 复制分裂按钮（画板 05）：主按钮按默认格式复制，下拉选格式或设默认格式。
+// 复制分裂按钮：主按钮按默认格式复制，下拉选格式或设默认格式。
 // 菜单键盘：↑↓ 移动，Enter 选择，M/H/T 直接复制，Esc 关闭并回到触发按钮。
 
 import { useEffect, useId, useRef, useState } from "react";

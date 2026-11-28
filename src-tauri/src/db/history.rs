@@ -1,4 +1,4 @@
-//! `history` / `context` 表的仓储（SPEC 6、M4）。
+//! `history` / `context` 表的仓储。
 
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;

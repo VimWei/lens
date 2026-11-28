@@ -1,4 +1,4 @@
-// 批量导出 · 进度（画板 11）：总进度、三个阶段、内存、逐词状态（虚拟滚动）、暂停 / 取消 / 重试。
+// 批量导出 · 进度：总进度、三个阶段、内存、逐词状态（虚拟滚动）、暂停 / 取消 / 重试。
 
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { useEffect, useMemo, useRef, useState } from "react";

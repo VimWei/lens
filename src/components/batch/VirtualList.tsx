@@ -1,4 +1,4 @@
-// 定高行的虚拟滚动列表：几千行也只渲染可见的几十行（SPEC 12.3「前端列表虚拟滚动」）。
+// 定高行的虚拟滚动列表：几千行也只渲染可见的几十行。
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 

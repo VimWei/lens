@@ -1,4 +1,4 @@
-// 应用内快捷键（SPEC 9.4）：可在 设置 › 快捷键 里改。设置里只存改过的（settings.keys：动作 id → 组合键），
+// 应用内快捷键：可在 设置 › 快捷键 里改。设置里只存改过的（settings.keys：动作 id → 组合键），
 // 没改的用默认值。组合键写法与全局快捷键相同（Ctrl+Shift+C、Ctrl+Comma），见 routes/settings/hotkey.ts。
 
 import { keyName } from "./routes/settings/hotkey";

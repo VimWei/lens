@@ -92,7 +92,7 @@ pnpm tauri build        # 打包（NSIS 安装包）
 pnpm portable           # 用上一步的 exe 打便携版 zip
 ```
 
-- 架构与规格：[SPEC.md](SPEC.md)；开发约定：[CLAUDE.md](CLAUDE.md)。
+- 代码结构：[ARCHITECTURE.md](ARCHITECTURE.md)。
 - 内置数据由脚本生成：`scripts/build_wordnet.py`（WordNet 3.1）、`scripts/build_freq.py`（wordfreq 词频表）。
 - 测试只用 `fixtures/` 里自制的小词典，仓库不收录任何商业词典。
 

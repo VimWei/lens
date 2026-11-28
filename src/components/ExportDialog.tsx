@@ -1,4 +1,4 @@
-// 导出词条对话框（SPEC 11、画板 07）：PDF / HTML，卡片式 / 文档式，三种样式，A4 / Letter。
+// 导出词条对话框：PDF / HTML，卡片式 / 文档式，三种样式，A4 / Letter。
 
 import { save as saveDialog } from "@tauri-apps/plugin-dialog";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";

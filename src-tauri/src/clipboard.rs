@@ -1,4 +1,4 @@
-//! 多格式写剪贴板（SPEC 10）：同时写入 CF_UNICODETEXT 与 CF_HTML。
+//! 多格式写剪贴板：同时写入 CF_UNICODETEXT 与 CF_HTML。
 //! CF_HTML 是 UTF-8，带一个记录各段字节偏移的头（StartHTML/EndHTML/StartFragment/EndFragment），
 //! Word、OneNote 等按这个头取片段；偏移算错会粘贴成乱码或空白，所以单独写成纯函数测试。
 

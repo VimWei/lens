@@ -5,7 +5,7 @@ interface State {
   error: Error | null;
 }
 
-/** 顶层错误边界（SPEC 15）：渲染出错时显示提示而不是白屏。 */
+/** 顶层错误边界：渲染出错时显示提示而不是白屏。 */
 export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
   state: State = { error: null };
 

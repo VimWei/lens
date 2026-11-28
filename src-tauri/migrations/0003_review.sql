@@ -1,4 +1,4 @@
--- M8 间隔复习（FSRS）：每个词的记忆状态 + 复习记录。
+-- 间隔复习（FSRS）：每个词的记忆状态 + 复习记录。
 -- review_state：0 新词 · 1 学习中 · 2 复习 · 3 重学；due_at 沿用 0001 的字段。
 ALTER TABLE word ADD COLUMN stability REAL;
 ALTER TABLE word ADD COLUMN difficulty REAL;

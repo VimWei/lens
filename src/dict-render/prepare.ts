@@ -1,4 +1,4 @@
-// 词典正文预处理（SPEC 9.3）：在惰性文档里改写链接与资源 → DOMPurify 清洗 → 生成折叠摘要。
+// 词典正文预处理：在惰性文档里改写链接与资源 → DOMPurify 清洗 → 生成折叠摘要。
 //
 // - `sound://x` → `data-sound`（lens:// 地址，点击播放）
 // - `entry://word`、`bword://word` → `data-entry`（点击在应用内查词）；`entry://#a` → 页内锚点

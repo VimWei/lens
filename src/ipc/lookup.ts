@@ -1,4 +1,4 @@
-// 查词相关命令与事件（SPEC 5.1、5.2）。
+// 查词相关命令与事件。
 
 import { invoke } from "@tauri-apps/api/core";
 import type { UnlistenFn } from "@tauri-apps/api/event";
@@ -29,7 +29,7 @@ export function onLookupDone(cb: (e: LookupDoneEvent) => void): Promise<Unlisten
   return getCurrentWebviewWindow().listen<LookupDoneEvent>("lookup:done", (e) => cb(e.payload));
 }
 
-// —— 义项图谱（M8 实验） ——
+// —— 义项图谱（实验） ——
 
 export interface AtlasSense {
   /** 词典在 dicts 里的下标 */

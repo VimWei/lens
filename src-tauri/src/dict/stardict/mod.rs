@@ -1,4 +1,4 @@
-//! StarDict（SPEC 7.4）：`.ifo` + `.idx`/`.idx.gz` + `.dict`/`.dict.dz` + 可选 `.syn`。
+//! StarDict：`.ifo` + `.idx`/`.idx.gz` + `.dict`/`.dict.dz` + 可选 `.syn`。
 //!
 //! FST 的值 = 词条在 `.idx` 里的字节位置；从那里读出原始词头和 offset/size。
 //! 这样 `.syn` 的同义词命中时也能显示原词头。`.idx.gz` 导入时解压到 `index/<id>.idx`。

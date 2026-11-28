@@ -40,8 +40,8 @@ import styles from "./MainWindow.module.css";
 import { tr } from "../../i18n";
 
 /**
- * 主窗口。布局（SPEC 9.2）：简洁单栏 / 双栏（+左侧导航）/ 三栏（+右侧查询详情），
- * 状态栏与跳转条可单独开关。目前只有查词页；其他路由随后续里程碑加入。
+ * 主窗口。布局：简洁单栏 / 双栏（+左侧导航）/ 三栏（+右侧查询详情），
+ * 状态栏与跳转条可单独开关。页面由 stores/route 的页面栈切换。
  */
 /** 侧栏宽度范围（px） */
 // 查词页以外的页面不在启动路径上：窗口出来后再在后台加载，第一次点开时已经就绪
@@ -246,7 +246,7 @@ export function MainWindow() {
     useSettings.getState().updateLayout({ showContext: !cur });
   }, []);
 
-  // 应用级快捷键（SPEC 9.4）：卡片墙、全文、侧栏、设置、词典库、历史、生词本、回到查词（可在设置里改，见 src/keys.ts）；Ctrl+1…9 切换配置组
+  // 应用级快捷键：卡片墙、全文、侧栏、设置、词典库、历史、生词本、回到查词（可在设置里改，见 src/keys.ts）；Ctrl+1…9 切换配置组
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // 阅读里的所见即所得编辑器自己用 Ctrl+B（加粗）等：编辑区里不抢 Ctrl+字母

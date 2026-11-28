@@ -1,5 +1,4 @@
-// 词典库（简版）：已导入词典列表、导入（文件对话框）、导入进度、删除；在线词典的添加与设置（M6）。
-// 完整的词典库页（分组、排序、配置组）见画板 03，后续里程碑实现。
+// 词典库（简版）：已导入词典列表、导入（文件对话框）、导入进度、删除；在线词典的添加与设置。
 
 import { open as openFileDialog } from "@tauri-apps/plugin-dialog";
 import { useEffect, useRef, useState } from "react";
@@ -128,7 +127,7 @@ export function LibraryDialog({ open, onClose }: Props) {
               className={styles.item}
               {...drag.rowState(d.id, index)}
               onKeyDown={(e) => {
-                // Alt+↑ / Alt+↓ 移动（画板 03）
+                // Alt+↑ / Alt+↓ 移动
                 if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
                 e.preventDefault();
                 void move(d.id, e.key === "ArrowUp" ? -1 : 1).then(() =>

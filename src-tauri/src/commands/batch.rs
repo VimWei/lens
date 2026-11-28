@@ -1,4 +1,4 @@
-//! 批量导出命令（SPEC 5.1、12）。
+//! 批量导出命令。
 
 use std::path::PathBuf;
 

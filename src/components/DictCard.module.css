@@ -114,7 +114,7 @@
   color: var(--warn);
 }
 
-/* 沉浸模式（SPEC 9.2）：卡片与简洁单栏一样，只隐藏复制按钮 */
+/* 沉浸模式：卡片与简洁单栏一样，只隐藏复制按钮 */
 :global(html[data-immersive-cards]) .header > :not(.heading) {
   display: none;
 }

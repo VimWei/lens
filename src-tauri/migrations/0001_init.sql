@@ -1,4 +1,4 @@
--- 0001 初始结构（SPEC 第 6 节）。已发布的迁移不得修改，新字段另写迁移文件。
+-- 0001 初始结构。已发布的迁移不得修改，新字段另写迁移文件。
 
 -- 词典
 CREATE TABLE dict (
@@ -63,7 +63,7 @@ CREATE TABLE word (
   lemma       TEXT NOT NULL UNIQUE,
   brief       TEXT,                         -- 一句话释义（取首选词典第一义项）
   familiarity INTEGER NOT NULL DEFAULT 0,   -- 0..5
-  due_at      INTEGER,                      -- 下次复习（M8 接 FSRS）
+  due_at      INTEGER,                      -- 下次复习（接 FSRS）
   created_at  INTEGER NOT NULL
 );
 CREATE TABLE word_context (
@@ -78,7 +78,7 @@ CREATE TABLE word_tag (
   PRIMARY KEY (word_id, tag_id)
 );
 
--- 在线词典缓存（M6）
+-- 在线词典缓存
 CREATE TABLE online_cache (
   provider   TEXT NOT NULL,
   lemma      TEXT NOT NULL,
@@ -87,7 +87,7 @@ CREATE TABLE online_cache (
   PRIMARY KEY (provider, lemma)
 );
 
--- 批量导出（M7，断点续传）
+-- 批量导出（断点续传）
 CREATE TABLE batch (
   id           TEXT PRIMARY KEY,
   request_json TEXT NOT NULL,

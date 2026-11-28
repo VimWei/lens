@@ -1,4 +1,4 @@
-// 底部状态栏（画板 01）：词典状态、当前场景配置组、常用快捷键。
+// 底部状态栏：词典状态、当前场景配置组、常用快捷键。
 
 import type { CaptureStatus } from "../ipc/capture";
 import { useDicts } from "../stores/dicts";

@@ -1,4 +1,4 @@
-//! 在线词典（SPEC 13）：添加 / 修改 / Key / 手动查询 / 网页模式窗口。
+//! 在线词典：添加 / 修改 / Key / 手动查询 / 网页模式窗口。
 
 use std::time::Instant;
 
@@ -124,7 +124,7 @@ pub async fn lookup_online(state: State<'_, AppState>, request_id: String, id: S
     Ok(LookupResultEvent::from_outcome(&request_id, &id, outcome, t.elapsed().as_secs_f64() * 1000.0))
 }
 
-/// 在只读窗口里打开网页词典（SPEC 13 网页模式）：独立数据目录、禁弹窗、禁下载，只允许 http(s)。
+/// 在只读窗口里打开网页词典（网页模式）：独立数据目录、禁弹窗、禁下载，只允许 http(s)。
 /// 窗口常驻复用：已打开时直接跳转。
 #[tauri::command]
 pub async fn open_web_dict(app: AppHandle, state: State<'_, AppState>, url: String, title: Option<String>) -> Result<()> {

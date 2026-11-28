@@ -1,4 +1,4 @@
-// 生词本（SPEC 5.1、M4）。
+// 生词本。
 
 import { invoke } from "@tauri-apps/api/core";
 import type { ContextRow } from "./history";

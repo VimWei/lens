@@ -80,7 +80,7 @@ describe("source and context", () => {
     expect(sourceLine("html", src)).toContain("来源：牛津高阶 · colour");
   });
 
-  it("matches the SPEC context quote shape and escapes markdown", () => {
+  it("matches the context quote shape and escapes markdown", () => {
     const md = contextMarkdown({
       sentence: "…made tracking ubiquitous in *modern* warehouses.",
       hlStart: "…made tracking ".length,

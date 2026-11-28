@@ -1,4 +1,4 @@
-// 历史（SPEC 9.1 /history、M4）：按天分组；有语境句的显示原句与来源，网页来源可「回到原处」。
+// 历史：按天分组；有语境句的显示原句与来源，网页来源可「回到原处」。
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SourceLink } from "../../components/SourceLink";
