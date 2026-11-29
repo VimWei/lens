@@ -977,8 +977,9 @@ export function SettingsPage({ onBack, onOpenThemes }: { onBack: () => void; onO
               {(
                 [
                   ["md", "Markdown"],
-                  ["html", "HTML"],
+                  ["html", "富文本"],
                   ["text", "纯文本"],
+                  ["source", "HTML 源码"],
                 ] as const
               ).map(([id, name]) => (
                 <label key={id} data-checked={settings.copy.defaultFormat === id || undefined}>
@@ -992,7 +993,7 @@ export function SettingsPage({ onBack, onOpenThemes }: { onBack: () => void; onO
             <div>
               <Toggle label={tr("末尾附来源（词典名 · 词条）")} checked={settings.copy.appendSource} onChange={(v) => setC({ appendSource: v })} />
               <Toggle label={tr("包含例句")} checked={settings.copy.includeExamples} onChange={(v) => setC({ includeExamples: v })} />
-              <Toggle label={tr("HTML 内联词典样式")} hint={tr("粘贴到 Word 保留颜色与粗斜体")} checked={settings.copy.inlineHtmlStyles} onChange={(v) => setC({ inlineHtmlStyles: v })} />
+              <Toggle label={tr("富文本保留词典配色")} hint={tr("粘贴到 Word 保留颜色与粗斜体；HTML 源码同样适用")} checked={settings.copy.inlineHtmlStyles} onChange={(v) => setC({ inlineHtmlStyles: v })} />
               <Toggle label={tr("Markdown 图片转为链接")} checked={settings.copy.mdImagesAsLinks} onChange={(v) => setC({ mdImagesAsLinks: v })} />
             </div>
             <div className={styles.stack}>

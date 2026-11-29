@@ -322,7 +322,7 @@ impl Default for Batch {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Copy {
-    /// md | html | text
+    /// md | html（富文本）| text | source（HTML 源码）
     pub default_format: String,
     pub append_source: bool,
     pub include_examples: bool,

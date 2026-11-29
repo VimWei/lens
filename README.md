@@ -32,7 +32,7 @@
 - 屈折形式自动还原（went → go）、拼写纠错、整句点词、中文句子分词；场景配置组（Ctrl+1～9 切换）；可选在线词典。
 - **中文反查与正文搜索**：输入「放弃」，列出 abandon、yield、surrender、relinquish、waive……；在所有词条的释义和例句里搜一段话。
 - 右侧栏：COCA 词频、语体分布与搭配，内置 WordNet 3.1，真实例句，可选 AI 双语例句（DeepSeek）。
-- 复制为 Markdown / HTML / 纯文本；单词导出 PDF / HTML；批量导出上千个词，可断点续传。
+- 复制为 Markdown / 富文本 / 纯文本 / HTML 源码；单词导出 PDF / HTML；批量导出上千个词，可断点续传。
 
 ![当前语境：判断 address 在句中是「设法解决；处理」](docs/assets/context-1600.webp)
 

@@ -154,7 +154,7 @@ export interface BatchPrefs {
 }
 
 export interface Copy {
-  defaultFormat: "md" | "html" | "text";
+  defaultFormat: "md" | "html" | "text" | "source";
   appendSource: boolean;
   includeExamples: boolean;
   inlineHtmlStyles: boolean;

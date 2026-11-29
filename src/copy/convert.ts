@@ -10,7 +10,8 @@
 import TurndownService from "turndown";
 import { tr } from "../i18n";
 
-export type CopyFormat = "md" | "html" | "text";
+/** html 是富文本（粘到 Word 带排版）；source 是同一份 HTML 当纯文本复制（粘出来是标签） */
+export type CopyFormat = "md" | "html" | "text" | "source";
 
 export interface CopyOptions {
   includeExamples: boolean;

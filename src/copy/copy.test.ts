@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
 
-import { cardPayload, DEFAULT_COPY } from "./copy";
+import { cardPayload, DEFAULT_COPY, FORMAT_NAME } from "./copy";
 import type { Card } from "../stores/lookup";
 
 /** 牛津高阶这类全 span、靠 CSS 分块的词条，且渲染后有被 CSS 隐藏的内容 */
@@ -30,5 +30,20 @@ describe("cardPayload", () => {
     expect(html.text).toBe(text.text);
     // 被 CSS 隐藏的词头不进纯文本
     expect(html.text.match(/burn·out/g)).toHaveLength(1);
+  });
+
+  it("copies the rich-text HTML as plain-text source code", () => {
+    const card = mount();
+    const cfg = { ...DEFAULT_COPY, appendSource: true };
+    const rich = cardPayload(card, "html", cfg, false);
+    const src = cardPayload(card, "source", cfg, false);
+    expect(src.text).toBe(rich.html);
+    expect(src.text).toContain("<span");
+    // 写进剪贴板的只是文本：粘到 Word 里看到的是标签，不是排版
+    expect(src.html).toBeNull();
+  });
+
+  it("names the formats the way people call them", () => {
+    expect(FORMAT_NAME).toEqual({ md: "Markdown", html: "富文本", text: "纯文本", source: "HTML 源码" });
   });
 });

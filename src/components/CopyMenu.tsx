@@ -1,5 +1,5 @@
 // 复制分裂按钮：主按钮按默认格式复制，下拉选格式或设默认格式。
-// 菜单键盘：↑↓ 移动，Enter 选择，M/H/T 直接复制，Esc 关闭并回到触发按钮。
+// 菜单键盘：↑↓ 移动，Enter 选择，M/H/T/S 直接复制，Esc 关闭并回到触发按钮。
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { CopyFormat } from "../copy/convert";
@@ -12,6 +12,7 @@ const FORMATS: Array<{ id: CopyFormat; key: string }> = [
   { id: "md", key: "M" },
   { id: "html", key: "H" },
   { id: "text", key: "T" },
+  { id: "source", key: "S" },
 ];
 
 interface Props {
@@ -135,7 +136,7 @@ export function CopyMenu({ label, defaultFormat, disabled, onCopy, onSetDefault 
                 close();
               }}
             >
-              {FORMAT_NAME[f.id]}
+              {tr(FORMAT_NAME[f.id])}
               {defaultFormat === f.id && <span aria-hidden="true">✓</span>}
             </button>
           ))}

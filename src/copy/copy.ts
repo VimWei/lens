@@ -1,4 +1,4 @@
-// 复制入口：单部词典 / 合并所有展开的词典，三种格式；写剪贴板走 Rust（CF_HTML + 纯文本）。
+// 复制入口：单部词典 / 合并所有展开的词典，四种格式；写剪贴板走 Rust（CF_HTML + 纯文本）。
 
 import { invoke } from "@tauri-apps/api/core";
 import type { Copy } from "../ipc/settings";
@@ -9,11 +9,12 @@ import { contextMarkdown, escapeHtml, htmlToMarkdown, htmlToText, sourceLine, ty
 import { basicHtml, embedImages, inlineHtml, visibleHtml } from "./inlineHtml";
 import { tr } from "../i18n";
 
-export const FORMAT_NAME: Record<CopyFormat, string> = { md: "Markdown", html: "HTML", text: "纯文本" };
+export const FORMAT_NAME: Record<CopyFormat, string> = { md: "Markdown", html: "富文本", text: "纯文本", source: "HTML 源码" };
 const FORMAT_HINT: Record<CopyFormat, string> = {
   md: "可粘贴到 Obsidian / Typora",
-  html: "可粘贴到 Word / OneNote",
+  html: "保留颜色和粗体，可粘贴到 Word / OneNote / 邮件",
   text: "可粘贴到任意位置",
+  source: "带标签的 HTML 代码，可粘贴到网页编辑器、代码里",
 };
 
 export const DEFAULT_COPY: Copy = {
@@ -27,6 +28,8 @@ export const DEFAULT_COPY: Copy = {
 interface Payload {
   text: string;
   html: string | null;
+  /** text 本身是 HTML 源码：写剪贴板前把里面的 Lens 图片也转成内嵌地址 */
+  source?: boolean;
 }
 
 /**
@@ -41,6 +44,11 @@ export function cardPayload(card: Card, format: CopyFormat, cfg: Copy, heading: 
   const opts = { includeExamples: cfg.includeExamples, imagesAsLinks: cfg.mdImagesAsLinks };
   const headword = card.entries[0]?.headword ?? "";
   const src = { dict: card.name, headword };
+
+  if (format === "source") {
+    const rich = cardPayload(card, "html", cfg, heading);
+    return { text: rich.html ?? "", html: null, source: true };
+  }
 
   if (format === "html") {
     const dark = useAppliedTheme.getState().dark;
@@ -70,7 +78,8 @@ export function cardPayload(card: Card, format: CopyFormat, cfg: Copy, heading: 
 async function write(p: Payload) {
   // 发音图标等 Lens 图片转成内嵌的 data 地址，粘到别的程序里也能显示
   const html = p.html ? await embedImages(p.html) : null;
-  await invoke("write_clipboard", { text: p.text, html });
+  const text = p.source ? await embedImages(p.text) : p.text;
+  await invoke("write_clipboard", { text, html });
 }
 
 /** 复制一部词典；context 给出时（弹窗划词）在 Markdown / 纯文本末尾附上语境句。 */
@@ -95,8 +104,9 @@ export async function copyMerged(cards: Card[], format: CopyFormat, cfg: Copy) {
     const parts = hits.map((c) => cardPayload(c, format, cfg, true));
     const sep = format === "md" ? "\n\n" : "\n\n";
     await write({
-      text: parts.map((p) => p.text).join(sep),
+      text: parts.map((p) => p.text).join(format === "source" ? "" : sep),
       html: format === "html" ? parts.map((p) => p.html ?? "").join("") : null,
+      source: format === "source",
     });
     toast(tr("已合并复制 {n} 部词典为 {format}", { n: hits.length, format: tr(FORMAT_NAME[format]) }), tr(FORMAT_HINT[format]));
   } catch (e) {
