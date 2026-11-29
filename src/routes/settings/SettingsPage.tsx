@@ -9,6 +9,8 @@ import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useCaptureStatus } from "../../components/HotkeyNotice";
 import { htmlToMarkdown, sourceLine } from "../../copy/convert";
+import { importCocaPdf } from "../../coca/importCocaPdf";
+import { PdfPasswordError } from "../../pdf/pdfjs";
 import { aiKeyStatus, aiSetKey, aiTest, aiUsage, aiUsageClear, cocaImport, cocaStatus, type CocaStatus, type ModelUsage, type UsageSummary } from "../../ipc/ai";
 import { appPaths, checkUpdate, type AiPrefs, type AppPaths, type Audience, type UpdateInfo, type Copy, type ExportPrefs, type Immersive, type Layout, type LayoutPreset } from "../../ipc/settings";
 import { useSettings } from "../../stores/settings";
@@ -192,19 +194,28 @@ function AiSettings() {
   }, []);
 
   const [testing, setTesting] = useState(false);
+  const [cocaBusy, setCocaBusy] = useState(false);
 
   if (!ai) return null;
   const setAi = (p: Partial<AiPrefs>) => update({ ai: p });
 
   const importCoca = async () => {
-    const path = await openDialog({ multiple: false, title: tr("选择 COCA 词表"), filters: [{ name: "JSON", extensions: ["json"] }] });
+    const path = await openDialog({ multiple: false, title: tr("选择 COCA 词表"), filters: [{ name: tr("COCA 词频表 PDF 或 JSON"), extensions: ["pdf", "json"] }] });
     if (typeof path !== "string") return;
+    setCocaBusy(true);
     try {
-      const st = await cocaImport(path);
+      const st = /\.pdf$/i.test(path)
+        ? await importCocaPdf(path, (done, total) => {
+            if (done % 20 === 0 || done === total) setMessage({ text: tr("正在读取 PDF：{done} / {total} 页", { done, total }) });
+          })
+        : await cocaImport(path);
       setCoca(st);
       setMessage({ text: tr("已导入 COCA 词频表：{n} 个词条", { n: st.entries.toLocaleString() }) });
     } catch (e) {
-      setMessage({ text: String(e), error: true });
+      const text = e instanceof PdfPasswordError ? tr("这个 PDF 设了打开密码，Lens 打不开。") : e instanceof Error ? e.message : String(e);
+      setMessage({ text, error: true });
+    } finally {
+      setCocaBusy(false);
     }
   };
 
@@ -239,9 +250,9 @@ function AiSettings() {
       <div className={styles.row}>
         <span>
           {tr("COCA 2 万词频表")}
-          <small>{coca?.loaded ? tr("已导入 · {n} 个词条", { n: coca.entries.toLocaleString() }) : tr("未导入 · 选择由词频表 PDF 解析得到的 coca20k.json")}</small>
+          <small>{coca?.loaded ? tr("已导入 · {n} 个词条", { n: coca.entries.toLocaleString() }) : tr("未导入 · 选择词频表 PDF（或解析好的 coca20k.json）")}</small>
         </span>
-        <button type="button" className={styles.ghost} onClick={() => void importCoca()}>
+        <button type="button" className={styles.ghost} disabled={cocaBusy} onClick={() => void importCoca()}>
           {coca?.loaded ? tr("重新导入…") : tr("导入…")}
         </button>
       </div>

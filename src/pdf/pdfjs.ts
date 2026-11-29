@@ -3,6 +3,7 @@
 
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import type { PdfItem, PdfOutline, PdfPage } from "./reflow";
+import { itemsToLines } from "../coca/parsePdf";
 
 /** 设了打开密码 */
 export class PdfPasswordError extends Error {
@@ -51,6 +52,17 @@ export async function readPage(doc: PDFDocumentProxy, n: number): Promise<PdfPag
       items.push({ str: it.str, x, y: baseline - size, w: it.width, h: size, size });
     }
     return { page: n, width: vp.width, height: vp.height, items };
+  } finally {
+    page.cleanup();
+  }
+}
+
+/** 一页的文字按 pdf.js 标的换行拼成行（解析 COCA 词频表用） */
+export async function readLines(doc: PDFDocumentProxy, n: number): Promise<string[]> {
+  const page = await doc.getPage(n);
+  try {
+    const content = await page.getTextContent();
+    return itemsToLines(content.items.filter((it) => "str" in it));
   } finally {
     page.cleanup();
   }

@@ -1,5 +1,5 @@
 //! COCA 2 万词频表（Davies & Gardner《A Frequency Dictionary of Contemporary American English》的词表部分）。
-//! 数据由用户从自己的 PDF 解析成 JSON 后导入，复制到数据目录的 `coca20k.json`；不随程序分发、不进仓库。
+//! 数据来自用户自己的 PDF：Lens 直接解析（前端 coca/parsePdf.ts），或导入已解析好的 JSON；存到数据目录的 `coca20k.json`，不随程序分发、不进仓库。
 //!
 //! 每个词条：排名、词元、词性、频次、分布度、语体（S 口语 / F 小说 / M 杂志 / N 报纸 / A 学术）、
 //! 近义词组、按词性分组的搭配词。搭配词里的 `•` 标出词头的位置：`•gap` = generation gap，`boom•` = boom generation。
@@ -112,6 +112,16 @@ pub fn import(src: &Path, dest: &Path) -> Result<usize> {
     Ok(coca.len())
 }
 
+/// 保存 Lens 从 PDF 解析出的词表：先确认像一份完整的词表，再整份写好换上，旧文件不会写坏一半。
+pub fn save(entries: Vec<CocaEntry>, dest: &Path) -> Result<Coca> {
+    let json = serde_json::to_vec(&entries).map_err(|e| Error::Other(e.to_string()))?;
+    let coca = Coca::from_entries(entries)?;
+    let tmp = dest.with_extension("json.part");
+    std::fs::write(&tmp, json)?;
+    std::fs::rename(&tmp, dest)?;
+    Ok(coca)
+}
+
 /// 搭配词展开成可读的短语：`•gap` → `generation gap`，`boom•` → `boom generation`，没有 • 的原样返回。
 pub fn expand(lemma: &str, collocate: &str) -> String {
     let c = collocate.trim();
@@ -172,6 +182,27 @@ mod tests {
         assert_eq!(c.lookup("went")[0].lemma, "go");
         assert_eq!(c.lookup("light").iter().map(|e| e.rank).collect::<Vec<_>>(), [3, 5], "按排名排");
         assert!(c.lookup("zzzz").is_empty());
+        Ok(())
+    }
+
+    #[test]
+    fn save_writes_a_list_that_loads_back() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let dest = dir.path().join(FILE);
+        let v: Vec<CocaEntry> = (0..MIN_ENTRIES as u32).map(|i| entry(i + 1, &format!("w{i}"), "n")).collect();
+        let saved = save(v.clone(), &dest)?;
+        assert_eq!(saved.len(), MIN_ENTRIES);
+        assert_eq!(Coca::load(&dest)?.lookup("w3"), vec![v[3].clone()]);
+        Ok(())
+    }
+
+    #[test]
+    fn save_refuses_a_short_list_and_keeps_the_old_one() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let dest = dir.path().join(FILE);
+        std::fs::write(&dest, "old")?;
+        assert!(save(vec![entry(1, "go", "v")], &dest).is_err());
+        assert_eq!(std::fs::read_to_string(&dest)?, "old");
         Ok(())
     }
 

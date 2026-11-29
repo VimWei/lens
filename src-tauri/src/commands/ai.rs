@@ -47,6 +47,20 @@ pub async fn coca_import(state: State<'_, AppState>, path: PathBuf) -> Result<Co
     Ok(CocaStatus { loaded: true, entries })
 }
 
+/// 保存前端从 COCA 词频表 PDF 解析出的词条，立即生效。
+#[tauri::command]
+pub async fn coca_save(state: State<'_, AppState>, entries: Vec<CocaEntry>) -> Result<CocaStatus> {
+    let dest = state.root.join(coca::FILE);
+    let loaded = tauri::async_runtime::spawn_blocking(move || coca::save(entries, &dest))
+        .await
+        .map_err(|e| Error::Other(e.to_string()))??;
+    let entries = loaded.len();
+    if let Ok(mut c) = state.coca.write() {
+        *c = Some(Arc::new(loaded));
+    }
+    Ok(CocaStatus { loaded: true, entries })
+}
+
 #[tauri::command]
 pub async fn coca_lookup(state: State<'_, AppState>, word: String) -> Result<Vec<CocaEntry>> {
     Ok(coca_of(&state).map(|c| c.lookup(&word)).unwrap_or_default())

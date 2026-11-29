@@ -428,6 +428,7 @@ pub fn run() {
             commands::digest::book_digest,
             commands::ai::coca_status,
             commands::ai::coca_import,
+            commands::ai::coca_save,
             commands::ai::coca_lookup,
             commands::ai::ai_key_status,
             commands::ai::ai_set_key,
