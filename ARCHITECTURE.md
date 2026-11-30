@@ -11,7 +11,7 @@
 ```
 ┌──────── 界面（WebView2，React）────────┐        ┌──────────── Rust ────────────┐
 │ main 主窗口   popup 迷你弹窗            │  命令  │ commands/  ← 界面能调的全部命令 │
-│ export-render 隐藏导出窗口  weekly 周报 │◄──────►│ query/ dict/ online/  查词     │
+│ export-render 隐藏导出窗口  webdict 网页│◄──────►│ query/ dict/ online/  查词     │
 │                                        │  事件  │ capture/              取词     │
 └────────────────────────────────────────┘        │ export/ batch/        导出     │
                                                   │ db/ + SQLite          存储     │
@@ -49,7 +49,7 @@
 
 | 目录 | 内容 |
 |---|---|
-| `windows/` | 每个窗口的入口：`main`、`popup`、`export`（隐藏的导出渲染窗口） |
+| `windows/` | 每个窗口的入口：`main`、`popup`、`export`（隐藏的导出渲染窗口）。第四个窗口 `webdict` 是在线词典的网页模式，由 Rust 直接打开网页（`commands/online.rs`），没有自己的界面代码；周报是主窗口里的对话框（`weekly/`），不是独立窗口 |
 | `routes/` | 主窗口各页：查词、历史、生词本、阅读、反查、设置、主题库 |
 | `components/` | 跨页面的组件（词典卡片、搜索框、导出对话框、词汇量测试等） |
 | `dict-render/` | 词典正文渲染：清洗、改写资源地址、在 Shadow DOM 里显示、修正对比度 |
