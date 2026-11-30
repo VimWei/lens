@@ -390,6 +390,7 @@ pub fn run() {
             commands::articles::book_pdf,
             commands::articles::book_pdf_state,
             commands::ai::sentence_breakdown,
+            commands::ai::sentence_breakdown_cached,
             commands::ai::expression_generate,
             commands::ai::translate_cached,
             commands::ai::translate_sentence,

@@ -13,6 +13,8 @@ import { SearchBox, type SearchBoxHandle } from "../../components/SearchBox";
 import { isHanPhrase, isSentence } from "../../components/sentence";
 import { ExpressionCard } from "../../components/ExpressionCard";
 import { TranslateCard } from "../../components/TranslateCard";
+import { BreakdownCard } from "../../components/BreakdownCard";
+import { breakdownFit } from "../../sentence/select";
 import { translatable } from "../../translate/detect";
 import { jumpToDict } from "../../components/jumpToDict";
 import { Hint } from "../../components/Hint";
@@ -364,7 +366,12 @@ export const LookupPage = forwardRef<LookupPageHandle, Props>(function LookupPag
         </p>
       )}
 
-      {settledBox === boxText && translatable(boxText) && <TranslateCard sentence={boxText} />}
+      {settledBox === boxText && translatable(boxText) && (
+        <>
+          <TranslateCard sentence={boxText} />
+          {breakdownFit(boxText) !== "short" && <BreakdownCard sentence={boxText} />}
+        </>
+      )}
       <ExpressionCard input={boxText} onLookup={lookupWord} />
 
       {handle && <ReverseStrip query={handle.query} onLookup={lookupWord} onOpenSearch={onOpenSearch} />}

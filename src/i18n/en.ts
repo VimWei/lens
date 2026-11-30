@@ -630,6 +630,7 @@ export const en: Record<string, string> = {
   "富文本保留词典配色": "Keep dictionary colors in rich text",
   "点开，用 DeepSeek 翻成中文": "Open to translate into Chinese with DeepSeek",
   "复制译文": "Copy translation",
+  "点开，用 DeepSeek 拆出主干、从句和难点": "Open to break it into its core, clauses and tricky points with DeepSeek",
   "重新翻译": "Translate again",
   "要先在主窗口的 设置 › AI 例句 填写 DeepSeek API Key。": "Add a DeepSeek API key first in the main window (Settings › AI).",
   "整句自动翻译": "Translate sentences automatically",

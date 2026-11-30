@@ -212,6 +212,20 @@ pub struct BreakdownResult {
     pub cost_usd: f64,
 }
 
+/// 只查缓存（查词页的拆解卡片出现时用：不联网、不花钱）
+#[tauri::command]
+pub async fn sentence_breakdown_cached(state: State<'_, AppState>, sentence: String) -> Result<Option<BreakdownResult>> {
+    let sentence = sentence.split_whitespace().collect::<Vec<_>>().join(" ");
+    if sentence.is_empty() {
+        return Ok(None);
+    }
+    let model = state.settings.get()?.ai.deepseek_model;
+    Ok(state
+        .db
+        .with_conn(|c| crate::sentence_ai::cached(c, &sentence, &model))?
+        .map(|(breakdown, at)| BreakdownResult { breakdown, model, cached_at: Some(at), cost_usd: 0.0 }))
+}
+
 /// 拆一句长难句：先查缓存（force 时跳过），没有再问 DeepSeek
 #[tauri::command]
 pub async fn sentence_breakdown(state: State<'_, AppState>, sentence: String, before: Option<String>, after: Option<String>, force: bool) -> Result<BreakdownResult> {

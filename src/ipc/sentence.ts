@@ -21,3 +21,6 @@ export interface BreakdownResult {
 
 export const sentenceBreakdown = (sentence: string, before: string | null, after: string | null, force: boolean) =>
   invoke<BreakdownResult>("sentence_breakdown", { sentence, before, after, force });
+
+/** 只查缓存，不联网（查词页的拆解卡片出现时用） */
+export const sentenceBreakdownCached = (sentence: string) => invoke<BreakdownResult | null>("sentence_breakdown_cached", { sentence });

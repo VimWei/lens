@@ -3,7 +3,7 @@
 
 import { Fragment } from "react";
 import { tr } from "../../i18n";
-import type { Breakdown } from "../../ipc/sentence";
+import type { Breakdown, BreakdownResult } from "../../ipc/sentence";
 import { placePieces } from "../../sentence/place";
 import { useRoute } from "../../stores/route";
 import { useSentences, type SentenceItem } from "../../stores/sentences";
@@ -32,13 +32,17 @@ function segments(sentence: string, b: Breakdown): { text: string; skeleton: boo
 const fen = (usd: number) => (usd * 7.2 * 100 < 0.1 ? tr("不到 0.1 分") : tr("{n} 分", { n: (usd * 7.2 * 100).toFixed(1) }));
 
 function Result({ item }: { item: SentenceItem }) {
-  const r = item.result!;
-  const b = r.breakdown;
   const run = useSentences((s) => s.run);
+  return <BreakdownView sentence={item.sentence} result={item.result!} onRedo={() => void run(item.sentence, item.before, item.after, true)} />;
+}
+
+/** 一句的拆解结果（阅读器右栏、查词页的「拆解」卡片共用） */
+export function BreakdownView({ sentence, result: r, onRedo }: { sentence: string; result: BreakdownResult; onRedo: () => void }) {
+  const b = r.breakdown;
   return (
     <div className={styles.result}>
       <p className={styles.sentence}>
-        {segments(item.sentence, b).map((s, i) => (
+        {segments(sentence, b).map((s, i) => (
           <span key={i} className={s.skeleton ? styles.skel : undefined} data-part={s.part === null ? undefined : s.part % 6}>
             {s.text}
           </span>
@@ -95,7 +99,7 @@ function Result({ item }: { item: SentenceItem }) {
         <span>
           DeepSeek · {r.cachedAt ? tr("已存本机，再看不花钱") : fen(r.costUsd)}
         </span>
-        <button type="button" className={styles.link} onClick={() => void run(item.sentence, item.before, item.after, true)}>
+        <button type="button" className={styles.link} onClick={onRedo}>
           {tr("重新拆解")}
         </button>
       </div>
