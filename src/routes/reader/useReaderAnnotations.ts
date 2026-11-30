@@ -9,6 +9,7 @@ import { useAnnotations } from "../../stores/annotations";
 import { toast } from "../../stores/toast";
 import { breakdownFit, contextAround } from "../../sentence/select";
 import { useSentences } from "../../stores/sentences";
+import { MAX_CHARS as TRANSLATE_MAX } from "../../translate/detect";
 
 /** 选区上方的颜色条：选中的纯文本起止和条的位置 */
 export interface BarState {
@@ -16,8 +17,19 @@ export interface BarState {
   end: number;
   x: number;
   y: number;
+  /** 选区底边（翻译卡片放在选区下面） */
+  bottom: number;
   /** 选中的内容能不能拆解（太短不显示「拆解」，太长点了会提示） */
   fit: "ok" | "short" | "long";
+}
+
+/** 「翻译」卡片：选中的句子、前后各一句、卡片位置（选区下方居中） */
+export interface TranslateState {
+  sentence: string;
+  before: string | null;
+  after: string | null;
+  x: number;
+  y: number;
 }
 
 /** 点了一条标注：哪条、卡片位置、是否直接打开笔记框 */
@@ -110,7 +122,7 @@ export function useReaderAnnotations({ body, articleId, chapter, rendered, enabl
       if (!at || !sel.toString().trim()) return setBar(null);
       const r = range.getBoundingClientRect();
       setCard(null);
-      setBar({ start: at[0], end: at[1], x: r.left + r.width / 2, y: r.top, fit: breakdownFit(sel.toString()) });
+      setBar({ start: at[0], end: at[1], x: r.left + r.width / 2, y: r.top, bottom: r.bottom, fit: breakdownFit(sel.toString()) });
     }, 0);
   }, [body, enabled]);
 
@@ -160,6 +172,20 @@ export function useReaderAnnotations({ body, articleId, chapter, rendered, enabl
     return true;
   }, [body, bar]);
 
+  /** 翻译选中的文字：取前后各一句作参考；太长时提示。返回卡片要显示的内容，没开始返回 null */
+  const translate = useCallback((): TranslateState | null => {
+    const el = body.current;
+    if (!el || !bar) return null;
+    const c = contextAround(plainText(el), bar.start, bar.end);
+    if ([...c.sentence].length > TRANSLATE_MAX) {
+      toast(tr("太长了，挑一两句再试"));
+      return null;
+    }
+    window.getSelection()?.removeAllRanges();
+    setBar(null);
+    return { ...c, x: bar.x, y: bar.bottom };
+  }, [body, bar]);
+
   /** 从批注列表跳过去：换章的话等排好再滚过去并闪一下 */
   const reveal = useCallback(
     (a: Annotation, goChapter: (idx: number) => void) => {
@@ -201,5 +227,5 @@ export function useReaderAnnotations({ body, articleId, chapter, rendered, enabl
     setCard(null);
   }, [chapter, articleId, enabled]);
 
-  return { items, missing, bar, card, setBar, setCard, onMouseUp, onClick, create, reveal, breakdown };
+  return { items, missing, bar, card, setBar, setCard, onMouseUp, onClick, create, reveal, breakdown, translate };
 }

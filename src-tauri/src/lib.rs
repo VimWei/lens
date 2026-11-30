@@ -33,6 +33,7 @@ mod review;
 mod scan;
 mod sentence_ai;
 mod expression_ai;
+mod translate_ai;
 mod expression_entry;
 mod study;
 mod wiki;
@@ -390,6 +391,8 @@ pub fn run() {
             commands::articles::book_pdf_state,
             commands::ai::sentence_breakdown,
             commands::ai::expression_generate,
+            commands::ai::translate_cached,
+            commands::ai::translate_sentence,
             commands::ai::expression_cached,
             commands::ai::expression_entry_generate,
             commands::ai::expression_entry_cached,

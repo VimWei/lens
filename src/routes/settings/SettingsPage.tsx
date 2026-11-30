@@ -310,6 +310,12 @@ function AiSettings() {
         />
         <Select label={tr("例句长度")} value={ai.length ?? "medium"} options={LENGTHS} onChange={(v) => setAi({ length: v })} />
         <Toggle label={tr("查词后自动生成")} hint={tr("关闭时点右侧栏的「AI 双语例句」标题才调用；生成过的词直接显示缓存")} checked={ai.auto} onChange={(v) => setAi({ auto: v })} />
+        <Toggle
+          label={tr("整句自动翻译")}
+          hint={tr("查词页输入一整句、小窗划到句子时直接翻成中文；关闭时点「翻译」标题才调用。翻过的句子直接显示缓存")}
+          checked={ai.translateAuto ?? true}
+          onChange={(v) => setAi({ translateAuto: v })}
+        />
       </div>
       <ClausePicker value={normalizeClauses(ai.clauses)} onChange={(clauses) => setAi({ clauses })} />
       {message && (
@@ -317,8 +323,8 @@ function AiSettings() {
           {message.text}
         </p>
       )}
-      <p className={styles.hint}>{tr("发给 AI 服务的只有：单词、首部词典的简释、COCA 搭配词。不发送语境句和生词本。")}</p>
-      <p className={styles.hint}>{tr("「英文怎么说」会发送你输入的内容和所选对象的描述；「拆解」会发送选中的句子和前后各一句。")}</p>
+      <p className={styles.hint}>{tr("AI 双语例句发给 AI 服务的只有：单词、首部词典的简释、COCA 搭配词，不发送语境句；生词本任何时候都不发送。")}</p>
+      <p className={styles.hint}>{tr("「英文怎么说」会发送你输入的内容和所选对象的描述；「拆解」「翻译」会发送要翻的句子和前后各一句。")}</p>
       <Audiences />
       <AiUsageStats />
     </section>

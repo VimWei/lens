@@ -17,7 +17,7 @@ import styles from "./ExpressionCard.module.css";
 const EDIT = "__edit__";
 
 /** 打开设置并滚到某一节（设置页按需加载，等它出现再滚） */
-function openSettingsAt(id: string) {
+export function openSettingsAt(id: string) {
   useRoute.getState().go("settings");
   let n = 0;
   const t = setInterval(() => {
@@ -51,7 +51,7 @@ function ClickableEnglish({ text, onLookup }: { text: string; onLookup: (w: stri
 }
 
 // 和长难句拆解一样的费用说明
-const footText = (r: { cachedAt: number | null; costUsd: number }) =>
+export const footText = (r: { cachedAt: number | null; costUsd: number }) =>
   `DeepSeek · ${r.cachedAt !== null ? `${tr("已存本机，再看不花钱")} · ${isoMinute(r.cachedAt)}` : fen(r.costUsd)}`;
 
 /** 「更多说法」：短的中文说法在五种风格下面可以展开分组词条 */

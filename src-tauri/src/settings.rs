@@ -269,11 +269,13 @@ pub struct Ai {
     pub length: String,
     /// 指定的从句类型（ai::CLAUSES 的 id）；空 = 不限，否则每种各一句
     pub clauses: Vec<String>,
+    /// 整句翻译：看到句子就翻（否则点了再翻）；翻过的总是直接显示
+    pub translate_auto: bool,
 }
 
 impl Default for Ai {
     fn default() -> Self {
-        Self { deepseek_model: "deepseek-flash".into(), count: 5, auto: false, length: "medium".into(), clauses: Vec::new() }
+        Self { deepseek_model: "deepseek-flash".into(), count: 5, auto: false, length: "medium".into(), clauses: Vec::new(), translate_auto: true }
     }
 }
 
@@ -568,6 +570,15 @@ mod tests {
         // 旧版存过 provider、model：读得进来，其余设置不丢
         let a: Ai = serde_json::from_str(r#"{"provider":"other","model":"other-model","deepseekModel":"deepseek-v4-pro","count":3,"auto":true}"#).unwrap();
         assert_eq!(a, Ai { deepseek_model: "deepseek-v4-pro".into(), count: 3, auto: true, ..Ai::default() });
+    }
+
+    #[test]
+    fn sentence_translation_is_automatic_unless_turned_off() {
+        // 没存过这一项的旧设置：默认自动翻译
+        let a: Ai = serde_json::from_str(r#"{"auto":false}"#).unwrap();
+        assert!(a.translate_auto);
+        let a: Ai = serde_json::from_str(r#"{"translateAuto":false}"#).unwrap();
+        assert!(!a.translate_auto);
     }
     use serde_json::json;
 

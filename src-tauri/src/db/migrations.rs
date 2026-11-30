@@ -25,6 +25,7 @@ const MIGRATIONS: &[(i32, &str)] = &[
     (17, include_str!("../../migrations/0017_reading_log.sql")),
     (18, include_str!("../../migrations/0018_expression_entry.sql")),
     (19, include_str!("../../migrations/0019_ai_example_style.sql")),
+    (20, include_str!("../../migrations/0020_translation.sql")),
 ];
 
 pub fn latest_version() -> i32 {

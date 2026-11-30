@@ -12,6 +12,8 @@ import { ContextSentence, extend } from "../../components/ContextSentence";
 import { copyCard, DEFAULT_COPY } from "../../copy/copy";
 import { SearchIcon } from "../../components/icons";
 import { DictBody } from "../../dict-render/DictBody";
+import { TranslateCard } from "../../components/TranslateCard";
+import { translatable } from "../../translate/detect";
 import { hidePopup, onCapture, onCaptureUrl, openInMain, type CaptureEvent } from "../../ipc/capture";
 import { Toast } from "../../components/Toast";
 import { SourceLink } from "../../components/SourceLink";
@@ -128,6 +130,17 @@ export function PopupWindow() {
   const showContextSense = useSettings((s) => s.settings?.capture?.popupContextSense ?? s.settings?.layout.showContextSense) ?? true;
   const [pasted, setPasted] = useState<(SentenceCtx & { query: string }) | null>(null);
 
+  // 整句翻译：划的就是一整句 → 翻这句（放最上面）；划的是词 → 翻它所在的句子，连同 Alt+←/→ 多带的前后句（放释义后面）
+  const translation = (() => {
+    if (!capture || !captureMatches) return null;
+    if (translatable(capture.text)) return { top: true, sentence: capture.text, before: ctx?.before[ctx.before.length - 1] ?? null, after: ctx?.after[0] ?? null };
+    if (!ctx) return null;
+    const ext = extend(ctx, extra.before, extra.after);
+    if (!translatable(ext.text)) return null;
+    return { top: false, sentence: ext.text, before: ctx.before[ctx.before.length - 1 - extra.before] ?? null, after: ctx.after[extra.after] ?? null };
+  })();
+  const translateCard = translation && <TranslateCard sentence={translation.sentence} before={translation.before} after={translation.after} inPopup />;
+
   // Tab / Shift+Tab：滚到下一本 / 上一本词典的卡片（复制等操作针对这本）
   const cycleTab = (dir: 1 | -1) => {
     if (hits.length === 0) return;
@@ -234,6 +247,7 @@ export function PopupWindow() {
 
       {/* 与简洁单栏一样：每本词典一张卡片，依次排列，不折叠 */}
       <div className={styles.body}>
+        {translation?.top && translateCard}
         {/* 当前语境：划词时带着句子，直接说明这个词在句中是哪个意思 */}
         {showContextSense && hits.length > 0 && handle && (
           <ContextSenseCard
@@ -263,7 +277,7 @@ export function PopupWindow() {
           ))
         ) : !handle ? (
           <p className={styles.note}>{tr("输入单词后按 Enter 查询。")}</p>
-        ) : pending || !done ? (
+        ) : translation?.top ? null : pending || !done ? (
           <p className={styles.note}>{tr("查询中…")}</p>
         ) : (
           <div className={styles.note}>
@@ -280,6 +294,7 @@ export function PopupWindow() {
             )}
           </div>
         )}
+        {translation && !translation.top && translateCard}
       </div>
 
       {ctx && (

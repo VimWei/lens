@@ -238,6 +238,65 @@ pub async fn sentence_breakdown(state: State<'_, AppState>, sentence: String, be
     Ok(BreakdownResult { breakdown, model, cached_at: None, cost_usd })
 }
 
+// —— 整句翻译 ——
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TranslateResult {
+    pub zh: String,
+    pub model: String,
+    /// 从缓存取的：当时翻的时间；刚翻的为 None
+    pub cached_at: Option<i64>,
+    /// 这次请求花了多少（美元）；缓存为 0
+    pub cost_usd: f64,
+}
+
+/// 规整句子：合并空白；空的、太长的直接报错
+fn translate_input(sentence: &str) -> Result<String> {
+    let s = sentence.split_whitespace().collect::<Vec<_>>().join(" ");
+    if s.is_empty() {
+        return Err(Error::Other("sentence".into()));
+    }
+    if s.chars().count() > crate::translate_ai::MAX_CHARS {
+        return Err(Error::Online(crate::i18n::t("太长了，挑一两句再试", "That's too long. Pick a sentence or two").into()));
+    }
+    Ok(s)
+}
+
+/// 只查缓存（不联网、不花钱）
+#[tauri::command]
+pub async fn translate_cached(state: State<'_, AppState>, sentence: String) -> Result<Option<TranslateResult>> {
+    use crate::translate_ai;
+    let Ok(sentence) = translate_input(&sentence) else { return Ok(None) };
+    let model = state.settings.get()?.ai.deepseek_model;
+    Ok(state
+        .db
+        .with_conn(|c| translate_ai::cached(c, &sentence, &model))?
+        .map(|(t, at)| TranslateResult { zh: t.zh, model, cached_at: Some(at), cost_usd: 0.0 }))
+}
+
+/// 翻译一句：先查缓存（force 时跳过），没有再问 DeepSeek；前后句只作参考
+#[tauri::command]
+pub async fn translate_sentence(state: State<'_, AppState>, sentence: String, before: Option<String>, after: Option<String>, force: bool) -> Result<TranslateResult> {
+    use crate::translate_ai;
+    let sentence = translate_input(&sentence)?;
+    let model = state.settings.get()?.ai.deepseek_model;
+    if !force {
+        if let Some((t, at)) = state.db.with_conn(|c| translate_ai::cached(c, &sentence, &model))? {
+            return Ok(TranslateResult { zh: t.zh, model, cached_at: Some(at), cost_usd: 0.0 });
+        }
+    }
+    let key = credentials::read(ai::KEY_ID)?.ok_or_else(|| {
+        Error::Online(crate::tf!("还没有填写 {} API Key（设置 › AI 服务）", "No {} API key yet (Settings › AI)", ai::NAME))
+    })?;
+    let user = translate_ai::prompt(&sentence, before.as_deref(), after.as_deref());
+    let label: String = sentence.chars().take(40).collect();
+    let (text, cost_usd) = ai::complete_json(state.online.client(), &state.db, &key, &model, &label, translate_ai::SYSTEM, &user, translate_ai::JSON_FORMAT, 2000, std::time::Duration::from_secs(45)).await?;
+    let t = translate_ai::parse(&text)?;
+    state.db.with_conn(|c| translate_ai::store(c, &sentence, &model, &t, now_ms()))?;
+    Ok(TranslateResult { zh: t.zh, model, cached_at: None, cost_usd })
+}
+
 // —— 英文怎么说 ——
 
 #[derive(Debug, Serialize)]

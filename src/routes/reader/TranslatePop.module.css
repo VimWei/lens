@@ -1,0 +1,13 @@
+.pop {
+  position: fixed;
+  z-index: 120;
+  max-height: 60vh;
+  overflow: auto;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.4);
+}
+
+/* 浮在正文上：卡片要有实底 */
+.pop > section {
+  background: var(--panel);
+}

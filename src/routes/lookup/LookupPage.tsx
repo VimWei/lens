@@ -12,6 +12,8 @@ import { DownloadIcon, StarIcon } from "../../components/icons";
 import { SearchBox, type SearchBoxHandle } from "../../components/SearchBox";
 import { isHanPhrase, isSentence } from "../../components/sentence";
 import { ExpressionCard } from "../../components/ExpressionCard";
+import { TranslateCard } from "../../components/TranslateCard";
+import { translatable } from "../../translate/detect";
 import { jumpToDict } from "../../components/jumpToDict";
 import { Hint } from "../../components/Hint";
 import { normalizeHeadword } from "./alsoForm";
@@ -48,6 +50,9 @@ interface Props {
   /** 双栏/三栏：结果上方显示大号词头 */
   showHeadword: boolean;
 }
+
+/** 搜索框停下来多久算「这句打完了」，再交给整句翻译 */
+const TRANSLATE_SETTLE_MS = 800;
 
 function cardToggles(): HTMLElement[] {
   return Array.from(document.querySelectorAll<HTMLElement>("[data-card-toggle]"));
@@ -151,8 +156,15 @@ export const LookupPage = forwardRef<LookupPageHandle, Props>(function LookupPag
   // 搜索框里粘贴了一整句：不查整句，等在句中点词（SearchBox 选中那个词），查它并用这句话判断词义
   // 搜索框里的整段文字（英文怎么说用；在句中点词查词时不变）
   const [boxText, setBoxText] = useState("");
+  // 翻译只看「停下来」的那句：Enter 立即，打字、粘贴后停 0.8 秒——免得边打字边按自动翻译花钱
+  const [settledBox, setSettledBox] = useState("");
+  const settleTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(settleTimer.current), []);
   const onSearchBox = (q: string, commit: boolean) => {
     setBoxText(q);
+    clearTimeout(settleTimer.current);
+    if (commit) setSettledBox(q);
+    else settleTimer.current = setTimeout(() => setSettledBox(q), TRANSLATE_SETTLE_MS);
     void search(isSentence(q) ? "" : q, { commit });
   };
   const pickInSentence = (sentence: string, hlStart: number, hlEnd: number) => {
@@ -352,6 +364,7 @@ export const LookupPage = forwardRef<LookupPageHandle, Props>(function LookupPag
         </p>
       )}
 
+      {settledBox === boxText && translatable(boxText) && <TranslateCard sentence={boxText} />}
       <ExpressionCard input={boxText} onLookup={lookupWord} />
 
       {handle && <ReverseStrip query={handle.query} onLookup={lookupWord} onOpenSearch={onOpenSearch} />}

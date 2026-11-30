@@ -33,7 +33,19 @@ function Dots({ value, onPick }: { value?: AnnotationColor; onPick: (c: Annotati
 }
 
 /** 选中文字后浮在选区上方 */
-export function AnnotationBar({ bar, onCreate, onClose, onBreakdown }: { bar: BarState; onCreate: (c: AnnotationColor, note: boolean) => void; onClose: () => void; onBreakdown: () => void }) {
+export function AnnotationBar({
+  bar,
+  onCreate,
+  onClose,
+  onBreakdown,
+  onTranslate,
+}: {
+  bar: BarState;
+  onCreate: (c: AnnotationColor, note: boolean) => void;
+  onClose: () => void;
+  onBreakdown: () => void;
+  onTranslate: () => void;
+}) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -49,6 +61,11 @@ export function AnnotationBar({ bar, onCreate, onClose, onBreakdown }: { bar: Ba
       {bar.fit !== "short" && (
         <button type="button" className={styles.text} onMouseDown={(e) => e.preventDefault()} onClick={onBreakdown}>
           {tr("拆解")}
+        </button>
+      )}
+      {bar.fit !== "short" && (
+        <button type="button" className={styles.text} onMouseDown={(e) => e.preventDefault()} onClick={onTranslate}>
+          {tr("翻译")}
         </button>
       )}
     </div>

@@ -20,6 +20,8 @@ import { useReaderAnnotations } from "./useReaderAnnotations";
 import { htmlWithoutMarks, unpaint } from "../../annotations/paint";
 import { exportNotesPdf } from "./notesExport";
 import { SentencePanel } from "./SentencePanel";
+import { TranslatePop } from "./TranslatePop";
+import type { TranslateState } from "./useReaderAnnotations";
 import { useSentences } from "../../stores/sentences";
 import { useAnnotations } from "../../stores/annotations";
 import { wordGlosses, type WordGloss } from "../../ipc/lookup";
@@ -281,7 +283,11 @@ export function ArticleView({ id, onBack }: Props) {
   const annCount = useAnnotations((s) => s.items.length);
   // 长难句拆解：换文章清空；开始拆就打开右栏、切到「拆解」页
   const sentenceCount = useSentences((s) => s.items.length);
+  // 选中文字点「翻译」：卡片浮在选区下方；换文章、换章时收起
+  const [translating, setTranslating] = useState<TranslateState | null>(null);
+  const closeTranslate = useCallback(() => setTranslating(null), []);
   useEffect(() => useSentences.getState().reset(articleId ?? null), [articleId]);
+  useEffect(() => setTranslating(null), [articleId, at?.idx]);
   const showSentence = () => {
     setTab("sentence");
     if (!useReader.getState().sideHost) useSettings.getState().updateLayout({ showContext: true });
@@ -878,8 +884,10 @@ export function ArticleView({ id, onBack }: Props) {
           onBreakdown={() => {
             if (ann.breakdown()) showSentence();
           }}
+          onTranslate={() => setTranslating(ann.translate())}
         />
       )}
+      {translating && <TranslatePop state={translating} onClose={closeTranslate} />}
       {ann.card && (
         <AnnotationCard
           key={ann.card.id}
